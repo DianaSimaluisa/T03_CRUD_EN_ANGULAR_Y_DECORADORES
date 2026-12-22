@@ -5,10 +5,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-inicio',
   standalone: true,
   imports: [RouterLink],
-  template: `
-    <h2>Bienvenidos al inventario</h2>
-    <p>Aprenderemos rutas, servicios, modelos y CRUD.</p>
-    <a routerLink="/productos">Ver productos</a>
-  `
+  templateUrl: './inicio.html',
+  styleUrl: './inicio.css',
 })
 export class Inicio {}

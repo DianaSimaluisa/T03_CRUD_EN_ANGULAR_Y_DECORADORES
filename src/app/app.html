@@ -1,13 +1,123 @@
-<header>
- <h1>Inventario | Programación 1</h1>
- <nav>
- <a routerLink="/">Inicio</a>
- <a routerLink="/productos">Productos</a>
- <a routerLink="/productos/nuevo">Registrar</a>
- <a routerLink="/estadisticas">Estadísticas</a>
- </nav>
-</header>
-<main>
- <!-- Aquí se muestra el componente asociado a la ruta -->
- <router-outlet />
-</main>
+@if (!esRutaPublica()) {
+  <div class="layout-tienda">
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <div class="marca">
+        <div class="marca-icono">🛍️</div>
+        <div>
+          <h2>TechStore</h2>
+          <span>Inventario | Prog. 1</span>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        @if (auth.esAdmin()) {
+          <a
+            routerLink="/admin/dashboard"
+            routerLinkActive="activo"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="menu-item"
+          >
+            <span class="icono">🏠</span>
+            <span>Inicio</span>
+          </a>
+
+          <a
+            routerLink="/admin/productos"
+            routerLinkActive="activo"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="menu-item"
+          >
+            <span class="icono">📦</span>
+            <span>Productos</span>
+          </a>
+
+          <a
+            routerLink="/admin/productos/nuevo"
+            routerLinkActive="activo"
+            class="menu-item"
+          >
+            <span class="icono">➕</span>
+            <span>Registrar</span>
+          </a>
+
+          <a
+            routerLink="/admin/estadisticas"
+            routerLinkActive="activo"
+            class="menu-item"
+          >
+            <span class="icono">📊</span>
+            <span>Estadísticas</span>
+          </a>
+
+          <a
+            routerLink="/admin/pedidos"
+            routerLinkActive="activo"
+            class="menu-item"
+          >
+            <span class="icono">🧾</span>
+            <span>Pedidos</span>
+          </a>
+          <a routerLink="/admin/reportes" routerLinkActive="activo" class="menu-item">
+            <span class="icono">📑</span>
+            <span>Reportes</span>
+          </a>
+
+        } @else {
+          <a
+            routerLink="/tienda/catalogo"
+            routerLinkActive="activo"
+            class="menu-item"
+          >
+            <span class="icono">🛍️</span>
+            <span>Catálogo</span>
+          </a>
+
+          <a
+            routerLink="/tienda/carrito"
+            routerLinkActive="activo"
+            class="menu-item"
+          >
+            <span class="icono">🛒</span>
+            <span>Carrito ({{ carrito.totalCantidad() }})</span>
+          </a>
+
+          <a
+            routerLink="/tienda/mis-pedidos"
+            routerLinkActive="activo"
+            class="menu-item"
+          >
+            <span class="icono">🧾</span>
+            <span>Mis pedidos</span>
+          </a>
+        }
+      </nav>
+
+      
+    </aside>
+
+    <!-- CONTENIDO DERECHO -->
+    <div class="contenido-principal">
+      <header class="topbar">
+        <div>
+          <h1>Panel de Inventario</h1>
+          <p>Gestión de productos y existencias en tiempo real</p>
+        </div>
+
+        @if (auth.estaAutenticado()) {
+          <button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+        }
+      </header>
+
+      <main class="area-vista">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+} @else {
+  <main class="auth-pantalla">
+    <router-outlet />
+  </main>
+}

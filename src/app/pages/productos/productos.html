@@ -1,36 +1,101 @@
-<h2>Listado de productos</h2>
-<p>
-  Total: {{ productos.length }} |
-  Valor inventario: ${{ valorTotal }} |
-  Stock bajo (&lt; 5): {{ stockBajoCount }} productos
-</p>
-<a routerLink="/productos/nuevo">+ Nuevo producto</a>
-<p>
-  <label>Buscar:
-    <input [(ngModel)]="filtro" placeholder="Nombre del producto" />
-  </label>
-</p>
-<p>
-  <label>Categoría:
-    <select [(ngModel)]="categoriaSeleccionada">
-      <option value="">Todas</option>
+<section class="catalogo-wrapper">
+  @if (!auth.esAdmin()) {
+    <app-portada-tienda (irCatalogo)="desplazarACatalogo()" />
+  }
+
+  <div class="catalogo-header">
+    <div>
+      <h2>Catálogo de productos</h2>
+      <p>Explora el inventario disponible y gestiona precios o stock</p>
+    </div>
+
+    <!-- 1. BOTÓN + NUEVO PRODUCTO (solo Admin) -->
+    @if (auth.esAdmin()) {
+      <a routerLink="/admin/productos/nuevo" class="btn-nuevo-prod">
+        + Nuevo producto
+      </a>
+    }
+  </div>
+
+  <!-- TARJETAS DE RESUMEN -->
+  <div class="resumen-grid">
+    <div class="resumen-card">
+      <span class="resumen-label">Total de productos</span>
+      <strong class="resumen-valor">{{ productos.length }}</strong>
+    </div>
+
+    <!-- 2. VALOR DEL INVENTARIO Y STOCK BAJO (solo Admin) -->
+    @if (auth.esAdmin()) {
+      <div class="resumen-card">
+        <span class="resumen-label">Valor del inventario</span>
+        <strong class="resumen-valor">${{ valorTotal }}</strong>
+      </div>
+
+      <div class="resumen-card alerta">
+        <span class="resumen-label">Stock bajo (&lt; 5)</span>
+        <strong class="resumen-valor">{{ stockBajoCount }}</strong>
+      </div>
+    }
+  </div>
+
+  <!-- FILTROS Y ORDEN -->
+  <div class="filtros-bar">
+    <input
+      type="text"
+      [(ngModel)]="filtro"
+      placeholder="Buscar por nombre del producto..."
+      class="input-buscar"
+    />
+
+    <select [(ngModel)]="categoriaSeleccionada" class="select-filtro">
+      <option value="">Todas las categorías</option>
       @for (cat of categorias; track cat) {
         <option [value]="cat">{{ cat }}</option>
       }
     </select>
-  </label>
-</p>
-<div>
-  <button type="button" (click)="ordenPrecio = 'asc'">Precio: menor a mayor</button>
-  <button type="button" (click)="ordenPrecio = 'desc'">Precio: mayor a menor</button>
-  <button type="button" (click)="ordenPrecio = 'ninguno'">Sin orden</button>
-</div>
-@if (visibles.length === 0) {
-  <p>No hay productos que coincidan.</p>
-}
-@for (producto of visibles; track producto.id) {
-  <app-producto-tarjeta
-    [producto]="producto"
-    (editar)="irEditar($event)"
-    (borrar)="eliminar($event)" />
-}
+
+    <div class="orden-grupo">
+      <button
+        type="button"
+        class="btn-orden"
+        [class.activo]="ordenPrecio === 'asc'"
+        (click)="ordenPrecio = 'asc'"
+      >
+        Precio: menor a mayor
+      </button>
+      <button
+        type="button"
+        class="btn-orden"
+        [class.activo]="ordenPrecio === 'desc'"
+        (click)="ordenPrecio = 'desc'"
+      >
+        Precio: mayor a menor
+      </button>
+      <button
+        type="button"
+        class="btn-orden"
+        [class.activo]="ordenPrecio === 'ninguno'"
+        (click)="ordenPrecio = 'ninguno'"
+      >
+        Sin orden
+      </button>
+    </div>
+  </div>
+
+  <!-- CUADRÍCULA DE TARJETAS -->
+  @if (visibles.length > 0) {
+    <div id="catalogo-grid" class="productos-grid">
+      @for (prod of visibles; track prod.id) {
+        <app-producto-tarjeta
+          [producto]="prod"
+          (editar)="irEditar(prod.id)"
+          (eliminar)="eliminar(prod.id)"
+        />
+      }
+    </div>
+  } @else {
+    <div id="catalogo-grid" class="vacio-card">
+      <p>No se encontraron productos con ese filtro.</p>
+    </div>
+  }
+</section>

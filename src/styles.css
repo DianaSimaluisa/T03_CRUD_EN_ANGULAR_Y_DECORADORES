@@ -1,11 +1,29 @@
-body { font: 16px Arial, sans-serif; margin: 0; background: #f4f7fb; color: #193047; }
-header { background: #153657; color: #fff; padding: 18px 24px; }
-nav a { color: white; margin-right: 16px; }
-main { max-width: 850px; margin: 22px auto; padding: 18px; }
-.tarjeta { background: white; border: 1px solid #dce3ed; border-radius: 10px;
-  padding: 14px; margin: 12px 0; }
-label { display: block; margin: 12px 0; }
-input { display: block; padding: 8px; width: min(100%, 420px); box-sizing: border-box; }
-button, a { margin-right: 10px; }
-button { padding: 8px 12px; cursor: pointer; }
-.alerta { color: #ac2929; font-weight: bold; }
+/*3. Definición de variables CSS paleta de colores generales */
+:root {
+  --bg-page: #f6f6fa;
+  --bg-surface: #ffffff;
+  --bg-rail: #ffffff;
+  --bg-dark: #181425;
+  --lavender-glow: #dcd5f8;
+  --lavender-accent: #7b74e8;
+  --lime-cta: #b8e63a;
+  --lime-cta-hover: #a7d62a;
+  --ink-primary: #17161c;
+  --ink-secondary: #5f6270;
+  --border-subtle: #e7e5f0;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-page);
+  color: var(--ink-primary);
+}

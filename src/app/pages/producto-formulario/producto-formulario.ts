@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProductosService } from '../../services/productos';
@@ -7,12 +7,14 @@ import { ProductosService } from '../../services/productos';
   selector: 'app-producto-formulario',
   standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
-  templateUrl: './producto-formulario.html'
+  templateUrl: './producto-formulario.html',
+  styleUrl: './producto-formulario.css'
 })
-export class ProductoFormulario {
+export class ProductoFormulario implements OnInit {
   private servicio = inject(ProductosService);
   private ruta = inject(ActivatedRoute);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   id = Number(this.ruta.snapshot.paramMap.get('id'));
   editando = this.id > 0;
@@ -34,14 +36,34 @@ export class ProductoFormulario {
     stock: new FormControl(0, {
       nonNullable: true,
       validators: [Validators.required, Validators.min(0)]
+    }),
+    imagen: new FormControl('', {
+      nonNullable: true
+    }),
+    descripcion: new FormControl('', {
+      nonNullable: true
     })
   });
 
-  constructor() {
+  ngOnInit(): void {
     if (this.editando) {
-      const producto = this.servicio.buscar(this.id);
-      if (producto) this.formulario.patchValue(producto);
-      else this.error = 'El producto no existe.';
+      this.servicio.buscar(this.id).subscribe({
+        next: (producto) => {
+          this.formulario.patchValue({
+            nombre: producto.nombre,
+            categoria: producto.categoria,
+            precio: producto.precio,
+            stock: producto.stock,
+            imagen: producto.imagen ?? '',
+            descripcion: producto.descripcion ?? ''
+          });
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.error = 'El producto no existe.';
+          this.cdr.detectChanges();
+        }
+      });
     }
   }
 
@@ -51,15 +73,55 @@ export class ProductoFormulario {
       this.formulario.markAllAsTouched();
       return;
     }
+
     const datos = this.formulario.getRawValue();
-    const nombreLimpio = datos.nombre.trim();
-    if (this.servicio.existeNombre(nombreLimpio, this.editando ? this.id : undefined)) {
-      this.error = 'Ya existe un producto con ese nombre.';
-      return;
-    }
-    const datosLimpios = { ...datos, nombre: nombreLimpio };
-    if (this.editando) this.servicio.actualizar(this.id, datosLimpios);
-    else this.servicio.crear(datosLimpios);
-    this.router.navigate(['/productos']);
+    const nombreLimpio = datos.nombre.trim().toLowerCase();
+    const imagenLimpia = datos.imagen.trim();
+    const descripcionLimpia = datos.descripcion.trim();
+
+    const datosLimpios = {
+      nombre: datos.nombre.trim(),
+      categoria: datos.categoria.trim(),
+      precio: datos.precio,
+      stock: datos.stock,
+      imagen: imagenLimpia ? imagenLimpia : undefined,
+      descripcion: descripcionLimpia ? descripcionLimpia : undefined
+    };
+
+    this.servicio.listar().subscribe({
+      next: (productos) => {
+        const duplicado = productos.some(
+          (p) =>
+            p.nombre.trim().toLowerCase() === nombreLimpio &&
+            (!this.editando || p.id !== this.id)
+        );
+
+        if (duplicado) {
+          this.error = 'Ya existe un producto con ese nombre.';
+          this.cdr.detectChanges();
+          return;
+        }
+
+        const peticion$ = this.editando
+          ? this.servicio.actualizar(this.id, datosLimpios)
+          : this.servicio.crear(datosLimpios);
+
+        peticion$.subscribe({
+          next: () => {
+            this.router.navigate(['/admin/productos']);
+          },
+          error: (err) => {
+            this.error = 'No se pudo guardar el producto.';
+            this.cdr.detectChanges();
+            console.error('Error al guardar producto:', err);
+          }
+        });
+      },
+      error: (err) => {
+        this.error = 'No se pudo validar el nombre del producto.';
+        this.cdr.detectChanges();
+        console.error('Error al consultar productos:', err);
+      }
+    });
   }
 }

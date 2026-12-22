@@ -1,18 +1,32 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Producto } from '../../models/producto';
+import { AuthService } from '../../services/auth';
+
 
 @Component({
   selector: 'app-producto-tarjeta',
   standalone: true,
   imports: [RouterLink],
-  templateUrl: './producto-tarjeta.html'
+  templateUrl: './producto-tarjeta.html',
+  styleUrl: './producto-tarjeta.css'
 })
 export class ProductoTarjeta {
-  // @Input recibe datos del componente padre.
+  auth = inject(AuthService);
+
   @Input({ required: true }) producto!: Producto;
 
-  // @Output envía eventos al componente padre.
   @Output() editar = new EventEmitter<number>();
-  @Output() borrar = new EventEmitter<number>();
+  @Output() eliminar = new EventEmitter<number>();
+
+  imagenRota = false;
+
+  get urlImagen(): string {
+    const prodConImagen = this.producto as Producto & { imagen?: string };
+    return !this.imagenRota && prodConImagen.imagen ? prodConImagen.imagen.trim() : '';
+  }
+
+  onErrorImagen(): void {
+    this.imagenRota = true;
+  }
 }

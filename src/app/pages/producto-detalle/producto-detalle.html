@@ -1,1 +1,103 @@
-<p>producto-detalle works!</p>
+<section class="detalle-wrapper">
+  <div class="detalle-top">
+    <a
+      [routerLink]="auth.esAdmin() ? '/admin/productos' : '/tienda/catalogo'"
+      class="btn-volver"
+    >
+      ← Volver
+    </a>
+  </div>
+
+  @if (producto) {
+    <article class="detalle-card">
+      <div class="detalle-media">
+        @if (urlImagen) {
+          <img
+            [src]="urlImagen"
+            [alt]="producto.nombre"
+            class="detalle-img"
+            (error)="imagenRota = true"
+          />
+        } @else {
+          <div class="detalle-placeholder">
+            <span class="placeholder-icono">🛍️</span>
+          </div>
+        }
+      </div>
+
+      <div class="detalle-info">
+        <div class="badges-fila">
+          <span class="badge-cat">{{ producto.categoria }}</span>
+
+          @if (producto.stock < 5) {
+            <span class="badge-stock bajo">Stock bajo: {{ producto.stock }}</span>
+          } @else {
+            <span class="badge-stock">Stock: {{ producto.stock }}</span>
+          }
+        </div>
+
+        <h2 class="detalle-titulo">{{ producto.nombre }}</h2>
+        <p class="detalle-precio">${{ producto.precio }}</p>
+
+        <div class="resumen-cliente">
+          <p>
+            @if (producto.descripcion && producto.descripcion.trim()) {
+              {{ producto.descripcion }}
+            } @else if (producto.stock > 0) {
+              Disponible para entrega inmediata en <strong>{{ producto.categoria }}</strong>.
+            } @else {
+              Producto agotado temporalmente.
+            }
+          </p>
+        </div>
+
+        @if (!auth.esAdmin() && producto.stock > 0) {
+          <div class="detalle-acciones">
+            <button type="button" class="btn-editar" (click)="agregarAlCarrito()">
+              Agregar al carrito
+            </button>
+            @if (mensajeCarrito) {
+              <p class="mensaje-ok">{{ mensajeCarrito }}</p>
+            }
+          </div>
+        }
+
+        @if (auth.esAdmin()) {
+          <div class="admin-panel">
+            <p class="admin-titulo">Gestión de inventario (Admin)</p>
+
+            <div class="datos-grid">
+              <div class="dato-box">
+                <span>ID</span>
+                <strong>#{{ producto.id }}</strong>
+              </div>
+
+              <div class="dato-box">
+                <span>Unidades</span>
+                <strong>{{ producto.stock }}</strong>
+              </div>
+
+              <div class="dato-box">
+                <span>Valor en stock</span>
+                <strong>${{ producto.precio * producto.stock }}</strong>
+              </div>
+            </div>
+
+            <div class="detalle-acciones">
+              <a
+                [routerLink]="['/admin/productos/editar', producto.id]"
+                class="btn-editar"
+              >
+                Editar producto
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+  } @else {
+    <div class="detalle-vacio">
+      <p>Producto no encontrado.</p>
+    </div>
+  }
+</section>

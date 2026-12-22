@@ -1,0 +1,48 @@
+<section class="pedidos-wrapper">
+  <div class="pedidos-header">
+    <div>
+      <h2>Mis pedidos</h2>
+      <p>Historial de compras confirmadas en TechStore</p>
+    </div>
+    <a routerLink="/tienda/catalogo" class="btn-secundario">Volver al catálogo</a>
+  </div>
+
+  @if (cargando()) {
+    <div class="card-estado">Cargando pedidos...</div>
+  } @else if (error()) {
+    <div class="alerta-error">{{ error() }}</div>
+  } @else if (pedidos().length === 0) {
+    <div class="card-estado">
+      <p>Aún no tienes pedidos registrados.</p>
+      <a routerLink="/tienda/catalogo" class="btn-primario">Explorar catálogo</a>
+    </div>
+  } @else {
+    <div class="lista-pedidos">
+      @for (pedido of pedidos(); track pedido.id) {
+        <article class="pedido-card">
+          <div class="pedido-top">
+            <div>
+              <strong>Pedido #{{ pedido.id }}</strong>
+              <span class="fecha">{{ pedido.fecha_iso }}</span>
+            </div>
+            <span class="estado">{{ pedido.estado }}</span>
+          </div>
+
+          <ul class="detalle-items">
+            @for (item of pedido.items; track item.producto_id) {
+              <li>
+                <span>{{ item.nombre }} × {{ item.cantidad }}</span>
+                <strong>${{ item.subtotal }}</strong>
+              </li>
+            }
+          </ul>
+
+          <div class="pedido-total">
+            <span>Total</span>
+            <strong>${{ pedido.total }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

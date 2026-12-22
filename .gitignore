@@ -28,6 +28,9 @@ yarn-error.log
 !.vscode/extensions.json
 !.vscode/mcp.json
 .history/*
+.env
+*.local
+
 
 # Miscellaneous
 /.angular/cache

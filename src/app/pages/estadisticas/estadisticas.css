@@ -1,0 +1,225 @@
+.stats-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stats-header h2 {
+  margin: 0;
+  font-size: 1.55rem;
+  color: var(--ink-primary);
+}
+
+.stats-header p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.btn-volver {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--border-subtle);
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-volver:hover {
+  background: var(--lavender-glow);
+  border-color: var(--lavender-accent);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 5px solid var(--lavender-accent);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 8px 22px rgba(24, 20, 37, 0.05);
+}
+
+.kpi-card.destacada {
+  background: var(--bg-dark);
+  border-left-color: var(--lime-cta);
+}
+
+.kpi-card.destacada .kpi-label {
+  color: #c8c4dc;
+}
+
+.kpi-card.destacada .kpi-valor {
+  color: #ffffff;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.kpi-valor {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 8px 22px rgba(24, 20, 37, 0.05);
+}
+
+.panel-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ink-primary);
+}
+
+.panel-sub {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  margin: 4px 0 18px;
+}
+
+.barras-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.barra-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.barra-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.barra-nombre {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.barra-meta {
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.barra-track {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.barra-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--lavender-accent) 0%, var(--bg-dark) 100%);
+  transition: width 0.3s ease;
+}
+
+.alerta-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alerta-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.alerta-fila strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.alerta-fila span {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.alerta-derecha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-badge {
+  background: var(--lime-cta);
+  color: var(--ink-primary) !important;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+}
+
+.link-reponer {
+  text-decoration: none;
+  background: var(--bg-dark);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  transition: background 0.15s ease;
+}
+
+.link-reponer:hover {
+  background: var(--lavender-accent);
+}
+
+.vacio-texto {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}

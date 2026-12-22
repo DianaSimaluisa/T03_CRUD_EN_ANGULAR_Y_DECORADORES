@@ -1,1 +1,54 @@
-<p>inicio works!</p>
+<section class="inicio-wrap">
+  <div class="hero-admin">
+    <div class="hero-admin-texto">
+      <span class="badge-admin">Tienda &amp; Control de Stock</span>
+      <h2>Bienvenido al panel de administración</h2>
+      <p>
+        Gestiona el catálogo, supervisa el stock en tiempo real y revisa el historial de pedidos
+        respaldado por FastAPI y MongoDB.
+      </p>
+      <div class="hero-acciones">
+        <a routerLink="/admin/productos" class="btn-lima">Ir al catálogo →</a>
+        <a routerLink="/admin/reportes" class="btn-oscuro-outline">Ver reportes</a>
+      </div>
+    </div>
+
+    <div class="hero-estado-box">
+      <span class="estado-etiqueta">ESTADO DEL SISTEMA</span>
+      <div class="estado-fila">
+        <span class="dot"></span>
+        <strong>API &amp; Base de datos operativas</strong>
+      </div>
+      <small>Rutas protegidas por rol · Sincronización activa</small>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <article class="info-card">
+      <span class="info-icono">📦</span>
+      <h3>Stock en tiempo real</h3>
+      <p>Cada pedido confirmado descuenta existencias en el backend y marca alertas por debajo de 5 unidades.</p>
+    </article>
+
+    <article class="info-card">
+      <span class="info-icono">🛡️</span>
+      <h3>Acceso por roles</h3>
+      <p>Las vistas administrativas y el CRUD permanecen restringidos al rol 1; el rol 2 opera en la tienda.</p>
+    </article>
+
+    <article class="info-card">
+      <span class="info-icono">⚡</span>
+      <h3>Flujo full-stack</h3>
+      <p>Componentes standalone en Angular conectados a endpoints REST de FastAPI con persistencia documental.</p>
+    </article>
+  </div>
+
+  <div class="checklist-card">
+    <h3>Checklist rápido antes de presentar</h3>
+    <ul>
+      <li>Confirmar que un producto nuevo aparece en el catálogo y en su detalle.</li>
+      <li>Verificar que un pedido reduzca el stock y se refleje en Pedidos y Reportes.</li>
+      <li>Revisar 0 errores en consola y repositorio limpio (sin <code>node_modules</code> ni secretos).</li>
+    </ul>
+  </div>
+</section>

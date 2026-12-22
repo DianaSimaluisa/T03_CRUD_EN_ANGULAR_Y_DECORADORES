@@ -1,0 +1,99 @@
+<section class="carrito-wrapper">
+  <div class="carrito-header">
+    <div>
+      <h2>Mi carrito</h2>
+      <p>Revisa tus cantidades antes de confirmar el pedido</p>
+    </div>
+
+    <div class="header-acciones">
+      @if (carrito.items().length > 0) {
+        <button type="button" class="btn-limpiar" (click)="carrito.limpiar()">
+          Vaciar carrito
+        </button>
+      }
+      <a routerLink="/tienda/catalogo" class="btn-secundario">Seguir comprando</a>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="alerta-error">{{ error() }}</div>
+  }
+
+  @if (carrito.items().length === 0) {
+    <div class="vacio-card">
+      <div class="vacio-icono">🛒</div>
+      <h3>Tu carrito está vacío</h3>
+      <p>Explora el catálogo y agrega tus productos favoritos para comenzar tu pedido.</p>
+      <a routerLink="/tienda/catalogo" class="btn-primario">Explorar catálogo →</a>
+    </div>
+  } @else {
+    <div class="carrito-grid">
+      <div class="items-lista">
+        @for (item of carrito.items(); track item.productoId) {
+          <article class="item-card">
+            <div class="item-info">
+              <span class="item-cat">{{ item.categoria }}</span>
+              <h3>{{ item.nombre }}</h3>
+              <p class="item-precio">${{ item.precio }} c/u</p>
+            </div>
+
+            <div class="item-controles">
+              <button
+                type="button"
+                (click)="restar(item.productoId, item.cantidad)"
+                aria-label="Disminuir cantidad"
+              >
+                -
+              </button>
+              <span class="cantidad-num">{{ item.cantidad }}</span>
+              <button
+                type="button"
+                (click)="sumar(item.productoId, item.cantidad, item.stockDisponible)"
+                [disabled]="item.cantidad >= item.stockDisponible"
+                aria-label="Aumentar cantidad"
+              >
+                +
+              </button>
+            </div>
+
+            <div class="item-subtotal">
+              <strong>${{ item.precio * item.cantidad }}</strong>
+              <button type="button" class="btn-quitar" (click)="carrito.quitar(item.productoId)">
+                Quitar
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+
+      <aside class="resumen-card">
+        <h3>Resumen</h3>
+        <div class="fila">
+          <span>Productos</span>
+          <strong>{{ carrito.totalCantidad() }}</strong>
+        </div>
+        <div class="fila">
+          <span>Envío</span>
+          <strong class="envio-gratis">Gratis</strong>
+        </div>
+        <div class="fila total">
+          <span>Total</span>
+          <strong>${{ totalCarrito() }}</strong>
+        </div>
+
+        <button
+          type="button"
+          class="btn-primario ancho"
+          [disabled]="enviando()"
+          (click)="confirmarPedido()"
+        >
+          {{ enviando() ? 'Confirmando...' : 'Confirmar pedido' }}
+        </button>
+
+        <p class="sello-confianza">
+          🛡️ Compra protegida · Stock validado en tiempo real
+        </p>
+      </aside>
+    </div>
+  }
+</section>

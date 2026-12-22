@@ -1,0 +1,92 @@
+<section class="stats-wrapper">
+  <div class="stats-header">
+    <div>
+      <h2>Estadísticas del inventario</h2>
+      <p>Resumen de precios, valorización por categoría y alertas de stock</p>
+    </div>
+
+    <a routerLink="/admin/productos" class="btn-volver">Volver a productos</a>
+  </div>
+
+  @if (productos.length === 0) {
+    <div class="panel-card">
+      <p class="vacio-texto">No hay productos registrados.</p>
+    </div>
+  } @else {
+    <!-- TARJETAS DE MÉTRICAS -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Promedio de precio</span>
+        <strong class="kpi-valor">${{ promedioPrecio.toFixed(2) }}</strong>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Precio máximo</span>
+        <strong class="kpi-valor">${{ precioMaximo }}</strong>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-label">Valor del inventario</span>
+        <strong class="kpi-valor">${{ valorInventario }}</strong>
+      </div>
+
+      <div class="kpi-card destacada">
+        <span class="kpi-label">Stock bajo (&lt; 5)</span>
+        <strong class="kpi-valor">{{ productosStockBajo.length }}</strong>
+      </div>
+    </div>
+
+    <!-- DETALLE POR CATEGORÍA Y STOCK BAJO -->
+    <div class="stats-grid">
+      <div class="panel-card">
+        <h3>Valor por categoría</h3>
+        <p class="panel-sub">Participación en el valor total del stock</p>
+
+        <div class="barras-lista">
+          @for (cat of porCategoria; track cat.categoria) {
+            <div class="barra-item">
+              <div class="barra-cabecera">
+                <span class="barra-nombre">{{ cat.categoria }}</span>
+                <span class="barra-meta">
+                  ${{ cat.valor }} ({{ cat.porcentajeValor }}%) · {{ cat.cantidad }} prod.
+                </span>
+              </div>
+              <div class="barra-track">
+                <div
+                  class="barra-fill"
+                  [style.width.%]="cat.porcentajeValor"
+                ></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Productos con stock bajo</h3>
+        <p class="panel-sub">Menos de 5 unidades disponibles</p>
+
+        @if (productosStockBajo.length > 0) {
+          <ul class="alerta-lista">
+            @for (item of productosStockBajo; track item.id) {
+              <li class="alerta-fila">
+                <div>
+                  <strong>{{ item.nombre }}</strong>
+                  <span>{{ item.categoria }}</span>
+                </div>
+                <div class="alerta-derecha">
+                  <span class="stock-badge">{{ item.stock }} und.</span>
+                  <a [routerLink]="['/admin/productos/editar', item.id]" class="link-reponer">
+                    Editar
+                  </a>
+                </div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="vacio-texto">¡Todo el inventario tiene stock saludable!</p>
+        }
+      </div>
+    </div>
+  }
+</section>

@@ -1,13 +1,58 @@
 <article class="tarjeta">
-  <h3>{{ producto.nombre }}</h3>
-  <p>Categoría: {{ producto.categoria }}</p>
-  <p>Precio: ${{ producto.precio }}</p>
-  @if (producto.stock < 5) {
-    <p class="alerta">Stock bajo: {{ producto.stock }}</p>
-  } @else {
-    <p>Stock: {{ producto.stock }}</p>
-  }
-  <a [routerLink]="['/productos', producto.id]">Detalle</a>
-  <button type="button" (click)="editar.emit(producto.id)">Editar</button>
-  <button type="button" (click)="borrar.emit(producto.id)">Eliminar</button>
+  <div class="tarjeta-media">
+    @if (urlImagen) {
+      <img
+        [src]="urlImagen"
+        [alt]="producto.nombre"
+        class="tarjeta-img"
+        (error)="onErrorImagen()"
+      />
+    } @else {
+      <div class="tarjeta-placeholder">
+        <span class="placeholder-icono">🛍️</span>
+      </div>
+    }
+
+    <span class="categoria-badge">{{ producto.categoria }}</span>
+  </div>
+
+  <div class="tarjeta-cuerpo">
+    <h3 class="tarjeta-titulo">{{ producto.nombre }}</h3>
+
+    <div class="tarjeta-meta">
+      <span class="precio">${{ producto.precio }}</span>
+
+      @if (producto.stock < 5) {
+        <span class="stock-pill bajo">Stock bajo: {{ producto.stock }}</span>
+      } @else {
+        <span class="stock-pill">Stock: {{ producto.stock }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="tarjeta-acciones">
+    <a
+      [routerLink]="auth.esAdmin() ? ['/admin/productos', producto.id] : ['/tienda/producto', producto.id]"
+      class="btn-accion detalle"
+    >
+      Detalle
+    </a>
+
+    @if (auth.esAdmin()) {
+      <button
+        type="button"
+        class="btn-accion editar"
+        (click)="editar.emit(producto.id)"
+      >
+        Editar
+      </button>
+      <button
+        type="button"
+        class="btn-accion eliminar"
+        (click)="eliminar.emit(producto.id)"
+      >
+        Eliminar
+      </button>
+    }
+  </div>
 </article>

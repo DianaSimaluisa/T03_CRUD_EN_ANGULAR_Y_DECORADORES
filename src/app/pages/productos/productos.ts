@@ -1,36 +1,53 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Producto } from '../../models/producto';
 import { ProductosService } from '../../services/productos';
 import { ProductoTarjeta } from '../../components/producto-tarjeta/producto-tarjeta';
+import { AuthService } from '../../services/auth';
+import { PortadaTienda } from '../../components/portada-tienda/portada-tienda';
 
 @Component({
   selector: 'app-productos',
   standalone: true,
-  imports: [FormsModule, RouterLink, ProductoTarjeta],
-  templateUrl: './productos.html'
+  imports: [FormsModule, RouterLink, ProductoTarjeta, PortadaTienda],
+  templateUrl: './productos.html',
+  styleUrl: './productos.css'
 })
-export class Productos {
+export class Productos implements OnInit {
   private servicio = inject(ProductosService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
+  auth = inject(AuthService);
+
   productos: Producto[] = [];
   filtro = '';
   categoriaSeleccionada = '';
+  ordenPrecio: 'ninguno' | 'asc' | 'desc' = 'ninguno';
 
-  constructor() {
+  ngOnInit(): void {
     this.recargar();
   }
 
   recargar(): void {
-    this.productos = this.servicio.listar();
+    this.servicio.listar().subscribe({
+      next: (datos) => {
+        this.productos = datos;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error al cargar productos:', err);
+      }
+    });
+  }
+
+  desplazarACatalogo(): void {
+    document.getElementById('catalogo-grid')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   get categorias(): string[] {
-  return [...new Set(this.productos.map(p => p.categoria))];
+    return [...new Set(this.productos.map(p => p.categoria))];
   }
-
-  ordenPrecio: 'ninguno' | 'asc' | 'desc' = 'ninguno';
 
   get visibles(): Producto[] {
     const texto = this.filtro.toLowerCase().trim();
@@ -52,18 +69,24 @@ export class Productos {
   get valorTotal(): number {
     return this.productos.reduce((a, p) => a + p.precio * p.stock, 0);
   }
-  
+
   get stockBajoCount(): number {
     return this.productos.filter(p => p.stock < 5).length;
   }
 
   irEditar(id: number): void {
-    this.router.navigate(['/productos/editar', id]);
+    this.router.navigate(['/admin/productos/editar', id]);
   }
 
   eliminar(id: number): void {
     if (!confirm('¿Eliminar este producto?')) return;
-    this.servicio.eliminar(id);
-    this.recargar();
+    this.servicio.eliminar(id).subscribe({
+      next: () => {
+        this.recargar();
+      },
+      error: (err) => {
+        console.error('Error al eliminar producto:', err);
+      }
+    });
   }
 }
